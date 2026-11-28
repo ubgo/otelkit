@@ -3,7 +3,7 @@ module github.com/ubgo/otelkit/contrib/otelkit-grpc
 go 1.26.0
 
 require (
-	github.com/ubgo/otelkit v0.0.0
+	github.com/ubgo/otelkit v0.1.0
 	go.opentelemetry.io/otel/exporters/otlp/otlplog/otlploggrpc v0.23.0
 	go.opentelemetry.io/otel/exporters/otlp/otlpmetric/otlpmetricgrpc v1.47.0
 	go.opentelemetry.io/otel/exporters/otlp/otlptrace/otlptracegrpc v1.47.0
@@ -49,5 +49,3 @@ require (
 	google.golang.org/genproto/googleapis/rpc v0.0.0-20260928230214-8a89bd6388cc // indirect
 	google.golang.org/protobuf v1.36.12 // indirect
 )
-
-replace github.com/ubgo/otelkit => ../..
