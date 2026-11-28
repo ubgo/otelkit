@@ -14,7 +14,7 @@ Read this first. It is the orientation map for `ubgo/otelkit` so a fresh agent (
 | `contrib/otelkit-grpc/` | `…/contrib/otelkit-grpc` | OTLP/gRPC exporters. Self-registers via `otelkit.RegisterGRPC` on blank import. Keeps `google.golang.org/grpc` out of the core. |
 | `examples/` | `…/examples` | 8 runnable programs. Replaces the two above to `../`. Must compile in CI. |
 
-`go.work` is a **local-dev convenience only and is gitignored** — CI builds each module standalone (each has its own `go.mod`, the examples/contrib use `replace` to the local core). Minimum Go: **1.25** (pulled up by `otelconf`).
+`go.work` is a **local-dev convenience only and is gitignored** — CI builds each module standalone (each has its own `go.mod`, the examples/contrib use `replace` to the local core). Minimum Go: **1.26** (pulled up by OpenTelemetry v1.47 and `otelconf` v0.27). Supported OpenTelemetry range: see README "Supported OpenTelemetry versions".
 
 ## Core files — what each owns
 

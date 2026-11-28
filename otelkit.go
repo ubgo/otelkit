@@ -20,7 +20,6 @@ import (
 
 	"go.opentelemetry.io/otel"
 	otellog "go.opentelemetry.io/otel/log"
-	logglobal "go.opentelemetry.io/otel/log/global"
 	lognoop "go.opentelemetry.io/otel/log/noop"
 	otelmetric "go.opentelemetry.io/otel/metric"
 	metricnoop "go.opentelemetry.io/otel/metric/noop"
@@ -142,7 +141,7 @@ func (t *Telemetry) Disabled() bool { return t.noop }
 func (t *Telemetry) SetGlobal() {
 	otel.SetTracerProvider(t.tp)
 	otel.SetMeterProvider(t.mp)
-	logglobal.SetLoggerProvider(t.lp)
+	otel.SetLoggerProvider(t.lp)
 	otel.SetTextMapPropagator(t.propagator)
 }
 

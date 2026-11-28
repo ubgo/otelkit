@@ -1,6 +1,6 @@
 # ubgo/otelkit
 
-[![Go Reference](https://pkg.go.dev/badge/github.com/ubgo/otelkit.svg)](https://pkg.go.dev/github.com/ubgo/otelkit) [![Go Report Card](https://goreportcard.com/badge/github.com/ubgo/otelkit)](https://goreportcard.com/report/github.com/ubgo/otelkit) ![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE) ![Go](https://img.shields.io/badge/go-1.25-00ADD8?logo=go)
+[![Go Reference](https://pkg.go.dev/badge/github.com/ubgo/otelkit.svg)](https://pkg.go.dev/github.com/ubgo/otelkit) [![Go Report Card](https://goreportcard.com/badge/github.com/ubgo/otelkit)](https://goreportcard.com/report/github.com/ubgo/otelkit) ![coverage](https://img.shields.io/badge/coverage-100%25-brightgreen) [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](./LICENSE) ![Go](https://img.shields.io/badge/go-1.26-00ADD8?logo=go)
 
 **The boring, correct, loud way to turn OpenTelemetry on in a Go service — one constructor, vendor presets, and failures you can actually see.**
 
@@ -31,6 +31,18 @@ OTLP/gRPC support is an opt-in module (keeps `google.golang.org/grpc` out of the
 ```bash
 go get github.com/ubgo/otelkit/contrib/otelkit-grpc
 ```
+
+### Supported OpenTelemetry versions
+
+otelkit requires **OpenTelemetry Go v1.47.0 or later** (the release where the Logs API and SDK became stable) and **Go 1.26 or later** (the minimum of that OpenTelemetry release). It requires the matching module set of that release, so `go get github.com/ubgo/otelkit` is all an application needs; there is no need to add `go.opentelemetry.io/otel/sdk/log` or the log exporters to your own `go.mod`.
+
+| Module set | Minimum version |
+|---|---|
+| `go.opentelemetry.io/otel`, `metric`, `trace`, `log`, `sdk`, `sdk/metric`, `sdk/log`, the OTLP trace/metric exporters, `stdouttrace`, `stdoutmetric` | v1.47.0 |
+| `otlploghttp`, `otlploggrpc`, `stdoutlog` (still experimental upstream) | v0.23.0 |
+| `go.opentelemetry.io/contrib/otelconf` | v0.27.0 |
+
+Later v1.x releases of the stable modules work under OpenTelemetry's compatibility guarantee. The log exporters and `otelconf` are still v0.x upstream and may change between minor releases; otelkit is tested against the versions above. OpenTelemetry releases before v1.47.0 (log API v0.x) are not supported: their `sdk/log` does not compile against the stable log API.
 
 ## Quick start
 
